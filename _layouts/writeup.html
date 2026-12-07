@@ -1,0 +1,81 @@
+---
+layout: default
+---
+{%- comment -%}
+  Research write-up. Reads the front matter described in the research schema:
+  context, title, people [{role, names}], tldr, stats [{value, label}], pdf, repo.
+  Order: back link, context, title, people, TL;DR, stats, body, links, prev/next.
+{%- endcomment -%}
+<article class="writeup">
+  <header class="writeup-head">
+    <p class="back-link"><a href="{{ '/' | relative_url }}#research"><span aria-hidden="true">&larr;</span> All research</a></p>
+    {%- if page.context %}
+    <p class="label writeup-context reveal" style="--i: 0">{{ page.context | escape }}</p>
+    {%- endif %}
+    <h1 class="reveal" style="--i: 1">{{ page.title | escape }}</h1>
+    {%- if page.people and page.people.size > 0 %}
+    <p class="people reveal" style="--i: 2">
+      {%- for g in page.people -%}
+      <span class="people-group"><span class="people-role">{{ g.role | escape }}:</span> {{ g.names | join: ", " | escape }}</span>
+      {%- unless forloop.last %}<span class="people-sep" aria-hidden="true"> · </span>{% endunless -%}
+      {%- endfor -%}
+    </p>
+    {%- endif %}
+  </header>
+
+  {%- if page.tldr %}
+  <div class="tldr reveal" style="--i: 3">
+    <p><strong class="tldr-label">TL;DR</strong> {{ page.tldr | escape }}</p>
+  </div>
+  {%- endif %}
+
+  {% include stats.html stats=page.stats %}
+
+  <div class="writeup-body">
+{{ content }}
+  </div>
+
+  {%- if page.pdf or page.repo %}
+  <section class="writeup-links" aria-labelledby="writeup-links-label">
+    <hr class="rule">
+    <p class="label" id="writeup-links-label">Links</p>
+    <ul class="link-list">
+      {%- if page.pdf %}
+      <li><a class="button" href="{{ page.pdf | relative_url }}">Full report (PDF)</a></li>
+      {%- endif %}
+      {%- if page.repo %}
+      <li><a class="button" href="{{ page.repo }}">Code on GitHub</a></li>
+      {%- endif %}
+    </ul>
+  </section>
+  {%- endif %}
+
+  {%- comment -%}
+    Previous / next, in `order`, wrapping around. With one write-up nothing renders;
+    with two, prev and next are the same page, so only "Next" renders.
+  {%- endcomment -%}
+  {%- assign docs = site.research | sort: "order" -%}
+  {%- assign n = docs.size -%}
+  {%- if n > 1 -%}
+    {%- assign idx = 0 -%}
+    {%- for d in docs -%}
+      {%- if d.url == page.url %}{% assign idx = forloop.index0 %}{% endif -%}
+    {%- endfor -%}
+    {%- assign prev_i = idx | plus: n | minus: 1 | modulo: n -%}
+    {%- assign next_i = idx | plus: 1 | modulo: n -%}
+    {%- assign prev_doc = docs[prev_i] -%}
+    {%- assign next_doc = docs[next_i] %}
+  <nav class="pager" aria-label="More research">
+    {%- if prev_doc.url != next_doc.url %}
+    <a class="pager-prev" href="{{ prev_doc.url | relative_url }}" rel="prev">
+      <span class="pager-dir"><span aria-hidden="true">&larr;</span> Previous</span>
+      <span class="pager-title">{{ prev_doc.short_title | default: prev_doc.title | escape }}</span>
+    </a>
+    {%- endif %}
+    <a class="pager-next" href="{{ next_doc.url | relative_url }}" rel="next">
+      <span class="pager-dir">Next <span aria-hidden="true">&rarr;</span></span>
+      <span class="pager-title">{{ next_doc.short_title | default: next_doc.title | escape }}</span>
+    </a>
+  </nav>
+  {%- endif %}
+</article>

@@ -1,0 +1,19 @@
+{%- comment -%}
+  Research tile. Usage: {% include research-tile.html item=doc i=N %}
+  i is the reveal stagger index (optional, defaults to 0).
+{%- endcomment -%}
+{%- assign item = include.item -%}
+<a class="tile reveal" href="{{ item.url | relative_url }}" style="--i: {{ include.i | default: 0 }}">
+  {%- if item.tile_figure %}
+  <img src="{{ item.tile_figure | relative_url }}" alt="" loading="lazy">
+  {%- endif %}
+  <div class="tile-body">
+    <h3>{{ item.short_title | escape }}</h3>
+    {%- if item.tile_stat %}
+    <span class="tile-stat">{{ item.tile_stat | escape }}</span>
+    {%- endif %}
+    <span class="tile-meta">{{ item.context | escape }}
+      <svg class="tile-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+  </div>
+</a>

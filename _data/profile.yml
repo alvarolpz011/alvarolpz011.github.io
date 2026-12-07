@@ -1,0 +1,23 @@
+name: "Alvaro Lopez"
+tagline: "Applied AI: LLM agents, evaluation and hallucination detection. MScAC at the University of Toronto."
+location: "Toronto, Ontario, Canada"
+summary: >-
+  MSc candidate in Applied Computing (Artificial Intelligence) at the University of Toronto,
+  finishing in December 2026. I spent two years as a data scientist at Cemex Ventures building
+  and deploying production ML systems, then joined RBC as an AI developer intern (co-op) working
+  on financial hallucination detection and agent evaluation. I enjoy turning technical work in
+  natural language and computer vision into results people can use.
+emails:
+  - "alvarolopez@cs.toronto.edu"
+  - "alvarod.911@gmail.com"
+links:
+  linkedin: "https://www.linkedin.com/in/alvarolpzc"
+  github: "https://github.com/alvarolpz011"
+availability: "Toronto · open to full-time roles from January 2027"
+highlights:
+  - value: "5"
+    label: "roles, from DiDi to RBC"
+  - value: "3"
+    label: "research projects"
+  - value: "20.5%"
+    label: "fewer bits than uniform INT8 in my SSM quantization work"

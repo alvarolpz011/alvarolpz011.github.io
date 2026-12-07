@@ -1,0 +1,21 @@
+- school: "University of Toronto"
+  degree: "MSc in Applied Computing, Artificial Intelligence Concentration"
+  start: "Sep 2025"
+  end: "Dec 2026"
+  location: "Toronto, Canada"
+  details:
+    - "Courses: Neural Networks and Deep Learning (A+), Natural Language Computing (A-), Computational Imaging (A), Visual and Mobile Computing Systems (A+)"
+    - "Teaching Assistant for CSC148 (Introduction to Computer Science)"
+- school: "University of California, Berkeley"
+  degree: "Berkeley International Study Program, Mathematics and Statistics"
+  start: "Aug 2022"
+  end: "Dec 2022"
+  location: "Berkeley, CA"
+  details: []
+- school: "Tecnológico de Monterrey"
+  degree: "BSc, Data Science and Mathematics Engineering"
+  start: "Aug 2019"
+  end: "Jun 2023"
+  location: "Monterrey, Mexico"
+  details:
+    - "GPA 96.2/100"

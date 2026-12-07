@@ -1,0 +1,16 @@
+groups:
+  - name: "Production ML Engineering"
+    items: ["Python", "SQL", "Docker", "Kubernetes", "Redis", "Microsoft Azure", "AWS", "Linux"]
+  - name: "Model Development and Evaluation"
+    items: ["PyTorch", "TensorFlow", "scikit-learn", "HuggingFace", "Fine-tuning", "Model selection", "AUROC and calibrated probabilities", "Early stopping"]
+  - name: "Statistics and Classical ML"
+    items: ["R", "Statistical modeling", "ML-based segmentation", "Outlier detection", "Leakage-safe cross-validation", "Controlled perturbation experiments"]
+  - name: "GenAI and Agentic Systems"
+    items: ["LangGraph", "LangChain", "LangChain Deep Agents", "Claude Agent SDK", "RAG", "Embeddings", "Vector databases", "Agent evaluation", "LLM-as-judge"]
+languages:
+  - name: "Spanish"
+    level: "native"
+  - name: "English"
+    level: "native"
+  - name: "French"
+    level: "intermediate"

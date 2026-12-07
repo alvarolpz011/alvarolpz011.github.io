@@ -1,0 +1,120 @@
+---
+layout: default
+---
+{%- assign p = site.data.profile -%}
+{%- assign research = site.research | sort: "order" -%}
+<article class="cv">
+  <header class="cv-head">
+    <div class="cv-title">
+      <h1>{{ p.name }}</h1>
+      <p class="cv-tagline">{{ p.tagline }}</p>
+    </div>
+    <button class="print-btn" type="button" onclick="window.print()">Print / save as PDF</button>
+  </header>
+
+  <ul class="cv-contact">
+    {%- if p.location and p.location != "" %}
+    <li>{{ p.location }}</li>
+    {%- endif %}
+    {%- for email in p.emails %}
+    <li><a href="mailto:{{ email }}">{{ email }}</a></li>
+    {%- endfor %}
+    {%- if p.links.linkedin %}
+    <li><a href="{{ p.links.linkedin }}">{{ p.links.linkedin | remove: "https://" }}</a></li>
+    {%- endif %}
+    {%- if p.links.github %}
+    <li><a href="{{ p.links.github }}">{{ p.links.github | remove: "https://" }}</a></li>
+    {%- endif %}
+  </ul>
+  {%- if p.availability and p.availability != "" %}
+  <p class="cv-avail">{{ p.availability }}</p>
+  {%- endif %}
+
+  <section class="cv-section">
+    <h2>Summary</h2>
+    <p>{{ p.summary }}</p>
+  </section>
+
+  <section class="cv-section">
+    <h2>Experience</h2>
+    {%- for job in site.data.experience %}
+    <div class="cv-entry">
+      <p class="cv-row"><span class="cv-org">{{ job.org }}</span><span class="cv-when">{{ job.start }} – {{ job.end }}</span></p>
+      <p class="cv-sub">{{ job.title }}{% if job.location and job.location != "" %} · {{ job.location }}{% endif %}</p>
+      {%- if job.bullets and job.bullets.size > 0 %}
+      <ul>
+        {%- for b in job.bullets %}
+        <li>{{ b }}</li>
+        {%- endfor %}
+      </ul>
+      {%- endif %}
+    </div>
+    {%- endfor %}
+  </section>
+
+  {%- assign upcoming = site.data.in_progress -%}
+  {%- if research.size > 0 or upcoming.size > 0 %}
+  <section class="cv-section">
+    <h2>Research</h2>
+    {%- for doc in research %}
+    <div class="cv-entry">
+      <p class="cv-row"><span class="cv-org"><a href="{{ doc.url | absolute_url }}">{{ doc.short_title }}</a></span></p>
+      <p class="cv-sub">{{ doc.context }}{% if doc.tile_stat and doc.tile_stat != "" %} · {{ doc.tile_stat }}{% endif %}</p>
+    </div>
+    {%- endfor %}
+    {%- for item in upcoming %}
+    <div class="cv-entry">
+      <p class="cv-row"><span class="cv-org">{{ item.short_title }}</span><span class="cv-when">In progress</span></p>
+      <p class="cv-sub">{{ item.context }}</p>
+    </div>
+    {%- endfor %}
+  </section>
+  {%- endif %}
+
+  <section class="cv-section">
+    <h2>Education</h2>
+    {%- for ed in site.data.education %}
+    <div class="cv-entry">
+      <p class="cv-row"><span class="cv-org">{{ ed.school }}</span><span class="cv-when">{{ ed.start }} – {{ ed.end }}</span></p>
+      <p class="cv-sub">{{ ed.degree }}{% if ed.location and ed.location != "" %} · {{ ed.location }}{% endif %}</p>
+      {%- if ed.details and ed.details.size > 0 %}
+      <ul>
+        {%- for d in ed.details %}
+        <li>{{ d }}</li>
+        {%- endfor %}
+      </ul>
+      {%- endif %}
+    </div>
+    {%- endfor %}
+  </section>
+
+  <section class="cv-section">
+    <h2>Skills</h2>
+    <dl class="cv-skills">
+      {%- for g in site.data.skills.groups %}
+      <dt>{{ g.name }}</dt>
+      <dd>{{ g.items | join: ", " }}</dd>
+      {%- endfor %}
+    </dl>
+  </section>
+
+  {%- if site.data.skills.languages.size > 0 %}
+  <section class="cv-section">
+    <h2>Languages</h2>
+    <p>
+      {%- for l in site.data.skills.languages -%}
+      {{ l.name }}{% if l.level and l.level != "" %} ({{ l.level }}){% endif %}{% unless forloop.last %}, {% endunless %}
+      {%- endfor -%}
+    </p>
+  </section>
+  {%- endif %}
+
+  <section class="cv-section">
+    <h2>Recognition</h2>
+    <ul class="cv-recog">
+      {%- for r in site.data.recognition %}
+      <li><strong>{{ r.title }}</strong>{% if r.detail and r.detail != "" %} · {{ r.detail }}{% endif %}</li>
+      {%- endfor %}
+    </ul>
+  </section>
+</article>

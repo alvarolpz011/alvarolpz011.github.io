@@ -1,0 +1,15 @@
+{%- comment -%}
+  Headline stat cards. Usage: {% include stats.html stats=page.stats %}
+  where stats is a list of {value, label}. Renders nothing for an empty list.
+{%- endcomment -%}
+{%- assign stats = include.stats -%}
+{%- if stats and stats.size > 0 %}
+<div class="stats">
+  {%- for s in stats %}
+  <div class="stat reveal" style="--i: {{ forloop.index0 }}">
+    <span class="stat-value">{{ s.value | escape }}</span>
+    <span class="stat-label">{{ s.label | escape }}</span>
+  </div>
+  {%- endfor %}
+</div>
+{%- endif %}

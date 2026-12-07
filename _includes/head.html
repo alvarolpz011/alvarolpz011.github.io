@@ -1,0 +1,30 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a1714" media="(prefers-color-scheme: dark)">
+{%- comment -%}
+  Runs before CSS paints. The `js` class turns on the reveal motion; it is only
+  added when IntersectionObserver exists, and removed again if main.js fails to
+  load or never signals that it is running, so content can't stay hidden.
+{%- endcomment %}
+<script>
+  if ('IntersectionObserver' in window) {
+    document.documentElement.classList.add('js');
+    window.addEventListener('load', function () {
+      if (!document.documentElement.hasAttribute('data-motion')) document.documentElement.classList.remove('js');
+    });
+  }
+</script>
+<script>
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+</script>
+<link rel="preload" href="{{ '/assets/fonts/newsreader-latin-opsz-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ '/assets/fonts/source-sans-3-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+<link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
+<script src="{{ '/assets/js/main.js' | relative_url }}" defer onerror="document.documentElement.classList.remove('js')"></script>
+{% seo %}

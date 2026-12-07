@@ -1,0 +1,24 @@
+{%- assign p = site.data.profile -%}
+<footer class="site-footer" id="contact">
+  <div class="wrap">
+    <hr class="rule">
+    <p class="label">Contact</p>
+    {%- if p %}
+    <ul class="contact-links">
+      {%- for email in p.emails %}
+      <li><a href="mailto:{{ email }}">{{ email }}</a></li>
+      {%- endfor %}
+      {%- if p.links.linkedin %}
+      <li><a href="{{ p.links.linkedin }}">LinkedIn</a></li>
+      {%- endif %}
+      {%- if p.links.github %}
+      <li><a href="{{ p.links.github }}">GitHub</a></li>
+      {%- endif %}
+    </ul>
+    {%- if p.availability %}
+    <p class="availability">{{ p.availability }}</p>
+    {%- endif %}
+    {%- endif %}
+    <p class="colophon">&copy; {{ site.time | date: "%Y" }} {{ p.name | default: site.title }}</p>
+  </div>
+</footer>

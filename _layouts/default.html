@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+{% include head.html %}
+</head>
+{%- assign body_class = page.body_class | default: layout.body_class -%}
+{%- if page.url == "/" or page.layout == "home" -%}
+  {%- assign on_home = true -%}
+{%- else -%}
+  {%- assign on_home = false -%}
+{%- endif %}
+<body{% if body_class %} class="{{ body_class }}"{% endif %}>
+<div class="progress" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Skip to content</a>
+{% include nav.html home=on_home %}
+<main id="main" class="wrap site-main">
+{{ content }}
+</main>
+{% include footer.html %}
+</body>
+</html>

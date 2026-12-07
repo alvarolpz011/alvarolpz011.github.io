@@ -1,0 +1,159 @@
+---
+layout: default
+---
+{%- assign p = site.data.profile -%}
+{%- assign research = site.research | sort: "order" -%}
+<section class="section intro" id="intro">
+  <h1 class="hero-name reveal" style="--i: 0">
+    {%- assign words = p.name | split: " " -%}
+    {%- for w in words -%}<span class="word"><span>{{ w }}</span></span>{% unless forloop.last %}{{ " " }}{% endunless %}{%- endfor -%}
+  </h1>
+  <p class="lede reveal" style="--i: 1">{{ p.tagline }}</p>
+  <p class="reveal" style="--i: 2">{{ p.summary }}</p>
+  <p class="intro-links reveal" style="--i: 3">
+    <a class="button" href="{{ '/cv/' | relative_url }}">View CV</a>
+    {%- if p.links.github %}
+    <a href="{{ p.links.github }}">GitHub</a>
+    {%- endif %}
+    {%- if p.links.linkedin %}
+    <a href="{{ p.links.linkedin }}">LinkedIn</a>
+    {%- endif %}
+    {%- for email in p.emails %}
+    <a href="mailto:{{ email }}">{{ email }}</a>
+    {%- endfor %}
+  </p>
+  <span class="hero-line reveal" aria-hidden="true" style="--i: 4"></span>
+  {% include stats.html stats=p.highlights %}
+</section>
+
+<section class="section" id="experience">
+  <hr class="rule">
+  <p class="label reveal" style="--i: 0">Experience</p>
+  <h2 class="reveal" style="--i: 1">Where I have worked</h2>
+  <div class="xp-list reveal" style="--i: 2">
+    {%- for job in site.data.experience %}
+    {%- assign has_bullets = false -%}
+    {%- if job.bullets and job.bullets.size > 0 %}{% assign has_bullets = true %}{% endif -%}
+    {%- assign has_body = has_bullets -%}
+    {%- if job.location != nil and job.location != "" %}{% assign has_body = true %}{% endif %}
+    {%- if has_body %}
+    <details class="xp">
+      <summary>
+        <span class="xp-head"><span class="xp-org">{{ job.org }}</span>
+          <span class="xp-title">{{ job.title }}</span></span>
+        <span class="xp-when">{{ job.start }} – {{ job.end }}</span>
+      </summary>
+      <div class="xp-body">
+        {%- if job.location != nil and job.location != "" %}
+        <p class="xp-where">{{ job.location }}</p>
+        {%- endif %}
+        {%- if has_bullets %}
+        <ul>
+          {%- for b in job.bullets %}
+          <li>{{ b }}</li>
+          {%- endfor %}
+        </ul>
+        {%- endif %}
+      </div>
+    </details>
+    {%- else %}
+    <div class="xp xp-empty">
+      <div class="xp-row">
+        <span class="xp-head"><span class="xp-org">{{ job.org }}</span>
+          <span class="xp-title">{{ job.title }}</span></span>
+        <span class="xp-when">{{ job.start }} – {{ job.end }}</span>
+      </div>
+    </div>
+    {%- endif %}
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="section" id="research">
+  <hr class="rule">
+  <h2 class="reveal" style="--i: 1">Research</h2>
+  {%- assign upcoming = site.data.in_progress -%}
+  {%- if research.size > 0 or upcoming.size > 0 %}
+  <div class="tiles">
+    {%- for doc in research %}
+    {%- assign tile_i = forloop.index | plus: 1 %}
+    {% include research-tile.html item=doc i=tile_i %}
+    {%- endfor %}
+    {%- for item in upcoming %}
+    {%- assign tile_i = research.size | plus: forloop.index | plus: 1 %}
+    <div class="tile tile-soon reveal" style="--i: {{ tile_i }}">
+      <div class="tile-body">
+        <span class="tile-badge">In progress</span>
+        <h3>{{ item.short_title | escape }}</h3>
+        <span class="tile-meta">{{ item.context | escape }}</span>
+      </div>
+    </div>
+    {%- endfor %}
+  </div>
+  {%- endif %}
+</section>
+
+<section class="section" id="projects">
+  <hr class="rule">
+  <h2 class="reveal" style="--i: 1">Projects</h2>
+  <ul class="plain-list">
+    {%- for pr in site.data.projects %}
+    <li class="project reveal" style="--i: {{ forloop.index | plus: 1 }}">
+      <h3>{% if pr.url %}<a href="{{ pr.url }}">{{ pr.name }}</a>{% else %}{{ pr.name }}{% endif %}</h3>
+      <p class="meta">{{ pr.stack }}{% if pr.when and pr.when != "" %} · {{ pr.when }}{% endif %}</p>
+      <p>{{ pr.description }}</p>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+
+<section class="section" id="education">
+  <hr class="rule">
+  <h2 class="reveal" style="--i: 1">Education</h2>
+  <ul class="plain-list">
+    {%- for ed in site.data.education %}
+    <li class="project reveal" style="--i: {{ forloop.index | plus: 1 }}">
+      <h3>{{ ed.school }}</h3>
+      <p class="meta">{{ ed.start }} – {{ ed.end }}{% if ed.location and ed.location != "" %} · {{ ed.location }}{% endif %}</p>
+      <p>{{ ed.degree }}</p>
+      {%- if ed.details and ed.details.size > 0 %}
+      <ul>
+        {%- for d in ed.details %}
+        <li>{{ d }}</li>
+        {%- endfor %}
+      </ul>
+      {%- endif %}
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+
+<section class="section" id="recognition">
+  <hr class="rule">
+  <h2 class="reveal" style="--i: 1">Recognition</h2>
+  <ul class="plain-list reveal" style="--i: 2">
+    {%- for r in site.data.recognition %}
+    <li class="recog"><strong>{{ r.title }}</strong>{% if r.detail and r.detail != "" %} <span class="meta">{{ r.detail }}</span>{% endif %}</li>
+    {%- endfor %}
+  </ul>
+</section>
+
+<section class="section" id="skills">
+  <hr class="rule">
+  <p class="label reveal" style="--i: 0">Skills</p>
+  <h2 class="reveal" style="--i: 1">Skills and languages</h2>
+  <dl class="skills reveal" style="--i: 2">
+    {%- for g in site.data.skills.groups %}
+    <dt>{{ g.name }}</dt>
+    <dd>{{ g.items | join: ", " }}</dd>
+    {%- endfor %}
+    {%- if site.data.skills.languages.size > 0 %}
+    <dt>Languages</dt>
+    <dd>
+      {%- for l in site.data.skills.languages -%}
+      {{ l.name }}{% if l.level and l.level != "" %} ({{ l.level }}){% endif %}{% unless forloop.last %}, {% endunless %}
+      {%- endfor -%}
+    </dd>
+    {%- endif %}
+  </dl>
+</section>

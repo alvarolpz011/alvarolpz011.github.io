@@ -1,0 +1,26 @@
+title: Alvaro Lopez
+description: Alvaro Lopez, MScAC candidate (Applied Computing, AI) at the University of Toronto. Research and engineering portfolio.
+url: "https://alvarolpz011.github.io"
+baseurl: ""
+
+# The github-pages gem defaults to jekyll-theme-primer, which publishes an
+# unused assets/css/style.css. This site ships its own layouts and CSS.
+theme: null
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+exclude:
+  - scripts/
+  - tests/
+  - vendor/
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - .superpowers
+
+collections:
+  research:
+    output: true
+    permalink: /research/:name/

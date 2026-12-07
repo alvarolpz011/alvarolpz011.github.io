@@ -1,0 +1,22 @@
+{%- comment -%}
+  Site navigation. Pass home=true on the homepage so section links are plain
+  anchors; everywhere else they point back to the homepage sections.
+{%- endcomment -%}
+{%- if include.home -%}
+  {%- assign base = "" -%}
+{%- else -%}
+  {%- assign base = '/' | relative_url -%}
+{%- endif -%}
+<header class="site-header">
+  <nav class="wrap nav" aria-label="Main">
+    <a class="nav-name" href="{{ '/' | relative_url }}">Alvaro Lopez</a>
+    <ul class="nav-links">
+      <li><a href="{{ base }}#experience">Experience</a></li>
+      <li><a href="{{ base }}#research">Research</a></li>
+      <li><a href="{{ base }}#projects">Projects</a></li>
+      <li><a href="{{ base }}#contact">Contact</a></li>
+      <li><a href="{{ '/cv/' | relative_url }}"{% if page.url == '/cv/' %} aria-current="page"{% endif %}>CV</a></li>
+      <li class="nav-theme"><button class="theme-toggle" type="button" hidden aria-pressed="false" aria-label="Dark theme" title="Toggle dark theme"><span class="theme-knob" aria-hidden="true"></span></button></li>
+    </ul>
+  </nav>
+</header>
